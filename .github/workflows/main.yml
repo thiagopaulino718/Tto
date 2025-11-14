@@ -1,0 +1,42 @@
+
+********************************** Terminal ******************************
+sudo su
+sudo apt update
+sudo apt install docker-compose
+--opcional--(pode ser feito manualmente)
+mkdir dockercom
+cd dockercom
+vim windows10.yml
+
+
+********************************** Arquivo ******************************
+versão: "3.9" # opcional, mas boa prática
+
+Serviços:
+  Windows:
+    imagem: dockurr/windows
+    nome_do_container: janelas
+    ambiente:
+      VERSÃO: "10"
+      NOME DE USUÁRIO: "MASTER"
+      SENHA: "admin@123"
+      TAMANHO_DA_RAM: "4G"
+      CPU_NORES: "4"
+      TAMANHO_DO_DISCO: "400G"
+      TAMANHO_DO_DISCO2: "100G"
+    dispositivos:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - ADMINISTRADOR DE REDE
+    portas:
+      - "8006:8006"
+      - "3389:3389/tcp"
+      - "3389:3389/udp"
+    período_de_carência_parar: 2m
+
+
+***************************************************************************
+cd dockercom
+cat windows10.yml
+sudo docker-compose -f windows10.yml up
